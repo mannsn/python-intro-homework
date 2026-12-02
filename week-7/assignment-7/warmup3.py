@@ -7,7 +7,7 @@ Use os.path.join() to build the path "../data/expenses.csv" from its parts (".."
 import os
 
 if os.path.exists("../data/expenses.csv"):
-  print ("expenses.csv found")
+  print ("expenses.csv found.")
 else:
   print ("expenses.csv not found.")
 
