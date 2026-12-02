@@ -35,7 +35,7 @@ else:
 
         # Get date
         todays_date = datetime.now().strftime("%B %d, %Y")
-        report_header = f"Food Expense Report — generated [{todays_date}]"
+        report_header = f"Food Expense Report — generated {todays_date}"
 
         # Get input
         records = csv.DictReader(file)
