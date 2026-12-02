@@ -43,7 +43,7 @@ else:
         # Filter to one category
         food_items = [item for item in records if item["category"] == "Food"]
 
-        report_rows = ""
+        report_rows = []
         total_food_amount = 0
 
         #Loop thru input
@@ -53,10 +53,13 @@ else:
             amount = float(row["amount"])
 
             # One line per food expense: [date]: $[amount]
-            report_rows = report_rows + f"\n{row['date']}: ${amount:.2f}"
+            report_rows.append(f"{row['date']}: ${amount:.2f}")
 
             # Calculate the total amount spent on Food.
             total_food_amount = total_food_amount + amount
+
+        # Create rows output
+        report = "\n".join(report_rows)
 
         # Last line: Total: $[total to 2 decimal places]
         report_total = f"\nTotal: ${total_food_amount:.2f}"
@@ -64,18 +67,7 @@ else:
         # Write report
         with open("food_report.txt", "w") as outfile:
             outfile.write(report_header)
-            outfile.write(report_rows)
+            outfile.write(report)
             outfile.write(report_total)
 
 
-"""
-food_report.txt
-Food Expense Report — generated [December 02, 2026]
-Food Expense Report — generated [December 02, 2026]
-2024-03-01: $54.30
-2024-03-03: $8.75
-2024-03-05: $42.00
-2024-03-07: $67.20
-2024-03-09: $13.40
-Total: $185.65
-"""
