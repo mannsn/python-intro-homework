@@ -49,7 +49,7 @@ else:
         for row in food_items:
 
             # One line per food expense: [date]: $[amount]
-            report_rows = report_rows + f"\n{row['date']}: {row['amount']}"
+            report_rows = report_rows + f"\n{row['date']}: ${row['amount']}"
                
             # Convert the amount field to float for each row.
             amount = float(row["amount"])
@@ -58,7 +58,7 @@ else:
             total_food_amount = total_food_amount + amount
 
          # Last line: Total: $[total to 2 decimal places]
-        report_total = f"\nTotal: {total_food_amount:.2f}"
+        report_total = f"\nTotal: ${total_food_amount:.2f}"
       
 
         # Write report
