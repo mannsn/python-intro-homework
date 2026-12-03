@@ -10,7 +10,7 @@ You entered: 42.0
 
 
 while True:
-    # Create menu
+    # Ask for input number
 
     try:
         input_number = float (input("Enter a number: "))
